@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lash Manager - Controle Profissional</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff8fab">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>Lash<span>Manager</span></h1>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </button>
+                <button class="nav-btn" data-view="agenda">
+                    <i data-lucide="calendar"></i> Agenda
+                </button>
+                <button class="nav-btn" data-view="finance">
+                    <i data-lucide="dollar-sign"></i> Financeiro
+                </button>
+                <button class="nav-btn" data-view="expenses">
+                    <i data-lucide="trending-down"></i> Gastos
+                </button>
+                <button class="nav-btn" data-view="debts">
+                    <i data-lucide="wallet"></i> Minhas Dívidas
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <header class="top-bar">
+                <div class="date-display" id="currentDate">Segunda-feira, 22 de Março</div>
+                <div class="user-profile">
+                    <span>Olá, Designer</span>
+                    <div class="avatar"></div>
+                </div>
+            </header>
+
+            <div id="viewContainer">
+                <!-- Dashboard View -->
+                <section id="dashboardView" class="view active">
+                    <div class="stats-grid">
+                        <div class="stat-card gold">
+                            <div class="stat-icon"><i data-lucide="users"></i></div>
+                            <div class="stat-info">
+                                <h3>Atendimentos</h3>
+                                <p id="dailyClients">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="stat-icon"><i data-lucide="dollar-sign"></i></div>
+                            <div class="stat-info">
+                                <h3>Ganhos no Dia</h3>
+                                <p id="dailyRevenue">R$ 0,00</p>
+                            </div>
+                        </div>
+                        <div class="stat-card pink">
+                            <div class="stat-icon"><i data-lucide="shopping-bag"></i></div>
+                            <div class="stat-info">
+                                <h3>Custos (Produtos)</h3>
+                                <p id="dailyProductCosts">R$ 0,00</p>
+                            </div>
+                        </div>
+                        <div class="stat-card gray">
+                            <div class="stat-icon"><i data-lucide="trending-down"></i></div>
+                            <div class="stat-info">
+                                <h3>Outros Gastos</h3>
+                                <p id="dailyOtherCosts">R$ 0,00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="monthly-overview">
+                        <div class="overview-header">
+                            <h2>Resumo Mensal</h2>
+                        </div>
+                        <div class="overview-grid">
+                            <div class="overview-item">
+                                <span>Total Recebido</span>
+                                <h4 id="monthlyRevenue">R$ 0,00</h4>
+                            </div>
+                            <div class="overview-item">
+                                <span>Total Gastos</span>
+                                <h4 id="monthlyExpenses" class="text-danger">R$ 0,00</h4>
+                            </div>
+                            <div class="overview-item highlight">
+                                <span>Lucro Líquido</span>
+                                <h4 id="monthlyProfit">R$ 0,00</h4>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Agenda View -->
+                <section id="agendaView" class="view">
+                    <div class="card-form mb-2">
+                        <h2>Agendar Horário</h2>
+                        <form id="agendaForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="agendaDate">Data</label>
+                                    <input type="date" id="agendaDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="agendaTime">Horário</label>
+                                    <input type="time" id="agendaTime" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="agendaClientName">Nome da Cliente</label>
+                                <input type="text" id="agendaClientName" placeholder="Nome completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="agendaStatus">Status Inicial</label>
+                                <select id="agendaStatus">
+                                    <option value="Agendado">Agendado</option>
+                                    <option value="Confirmado">Confirmado</option>
+                                    <option value="Cancelado">Cancelado</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary">Agendar</button>
+                        </form>
+                    </div>
+
+                    <div class="list-container">
+                        <div class="list-header">
+                            <h3>Próximos Agendamentos</h3>
+                            <input type="text" id="searchAgenda" placeholder="Buscar cliente..." class="search-input">
+                        </div>
+                        <div id="agendaList" class="item-list"></div>
+                    </div>
+                </section>
+
+                <!-- Financeiro View (Income Only) -->
+                <section id="financeView" class="view">
+                    <div class="card-form mb-2">
+                        <h2>Registrar Recebimento</h2>
+                        <form id="recordForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="recordDate">Data</label>
+                                    <input type="date" id="recordDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="recordTime">Horário</label>
+                                    <input type="time" id="recordTime" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="clientName">Nome da Cliente</label>
+                                <input type="text" id="clientName" placeholder="Nome da cliente" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="revenue">Valor Recebido (R$)</label>
+                                <input type="number" id="revenue" step="0.01" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Salvar no Financeiro</button>
+                        </form>
+                    </div>
+
+                    <div class="list-container">
+                        <div class="list-header">
+                            <h3>Histórico de Ganhos</h3>
+                            <input type="text" id="searchFinance" placeholder="Buscar cliente..." class="search-input">
+                        </div>
+                        <div id="financeList" class="item-list"></div>
+                    </div>
+                </section>
+
+                <!-- Gastos View -->
+                <section id="expensesView" class="view">
+                    <div class="card-form mb-2">
+                        <h2>Registrar Gasto</h2>
+                        <form id="expenseForm">
+                            <div class="form-group">
+                                <label for="expenseDate">Data</label>
+                                <input type="date" id="expenseDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="expenseDesc">Descrição do Gasto</label>
+                                <input type="text" id="expenseDesc" placeholder="Ex: Material, Aluguel, Luz..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="expenseValue">Valor (R$)</label>
+                                <input type="number" id="expenseValue" step="0.01" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Salvar Gasto</button>
+                        </form>
+                    </div>
+
+                    <div class="list-container">
+                        <h3>Histórico de Despesas</h3>
+                        <div id="expenseList" class="item-list"></div>
+                    </div>
+                </section>
+
+                <!-- Debt View -->
+                <section id="debtsView" class="view">
+                    <div class="debt-container">
+                        <div class="debt-header">
+                            <h2>Minhas Dívidas</h2>
+                            <button id="addDebtBtn" class="btn-small">Nova Dívida</button>
+                        </div>
+                        <div class="debt-list" id="debtList">
+                            <!-- Debts will be injected here -->
+                        </div>
+                        <div class="debt-total">
+                            <span>Total em Dívidas:</span>
+                            <span id="totalDebts">R$ 0,00</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for New Debt -->
+    <div id="debtModal" class="modal">
+        <div class="modal-content">
+            <h3>Nova Dívida</h3>
+            <form id="debtForm">
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <input type="text" id="debtDesc" placeholder="Ex: Aluguel, Cartão..." required>
+                </div>
+                <div class="form-group">
+                    <label>Valor (R$)</label>
+                    <input type="number" id="debtValue" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Data Vencimento</label>
+                    <input type="date" id="debtDue">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="closeModal">Cancelar</button>
+                    <button type="submit" class="btn-primary">Adicionar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
